@@ -91,7 +91,7 @@ double Conditioner::temperature(quint8 integer, quint8 decimal, bool check)
     qint16 value = integer - 50;
 
     if (decimal && !check)
-        return value / 2 + decimal * (value < 0 ? -0.1 : 0.1);
+        return value / 2 + decimal / (value < 0 ? -10.0 : 10.0);
 
     if (decimal >= 5)
         return value / 2 + (value < 0 ? -0.5 : 0.5);
